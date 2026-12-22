@@ -41,9 +41,9 @@ body {
   margin: 0 auto;
   border: 1px solid #ccc;
   color: black;
-  width: min(550px, 94%);
+  width: min(900px, 94%);
+  max-width: 900px;
   background-color: #d6d6d6;
-  transition: width 0.4s ease;
 
   box-shadow:
     inset -1px -1px 0 #000,
@@ -96,7 +96,8 @@ h2 {
 }
 
 .Window-Content {
-  padding: 100px;
+  width: 100%;
+  padding: 50px;
 }
 
 /* GLOBAL RESPONSIVE SETTINGS */
@@ -117,13 +118,18 @@ body {
   padding: 20px 0;
 }
 
+/*LARGER SCREENS*/
+@media screen and (min-width: 900px) {
+  .Calculator-App {
+    max-width: 515px;
+    display: block;
+    margin: 0 auto;
+  }
+}
+
 /* TABLET */
 
 @media screen and (max-width: 768px) {
-  .Calculator-App {
-    width: 94%;
-  }
-
   .WindowFrame-Header {
     width: 100%;
     padding: 12px 16px;
