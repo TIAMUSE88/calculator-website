@@ -1,0 +1,202 @@
+@font-face {
+  font-family: "MS Dictionary";
+  src: url("./fonts/ms-sans-serif-1.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/Inter.ttf");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bitcount Grid Cursive Bold";
+  src: url("./fonts/BitcountCursiveBold.ttf");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+body {
+  background-color: #fbf6f6;
+  color: rgb(24, 26, 25);
+}
+.App {
+  color: rgb(192, 176, 176);
+  margin-bottom: 50px;
+}
+
+.App-title {
+  font-family: "MS Dictionary", sans-serif;
+}
+.Calculator-App {
+  display: flex;
+  text-align: center;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  border: 1px solid #ccc;
+  color: black;
+  width: min(550px, 94%);
+  background-color: #d6d6d6;
+  transition: width 0.4s ease;
+
+  box-shadow:
+    inset -1px -1px 0 #000,
+    inset 1px 1px 0 #fff,
+    inset -2px -2px 0 #808080,
+    inset 2px 2px 0 #dfdfdf;
+}
+
+.WindowFrame-Header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 20px;
+  width: 100%;
+  color: rgb(24, 26, 25);
+  background: linear-gradient(to right, #870485, #d43996);
+  height: 30px;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 0;
+  color: #f2f2f2;
+}
+
+.Window-Menu {
+  display: flex;
+  align-self: stretch;
+  justify-content: flex-start;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 10px;
+  color: black;
+  margin-left: 15px;
+}
+
+.Window-Menu-Item {
+  cursor: pointer;
+  color: black;
+  font-family: "MS Dictionary", sans-serif;
+  font-size: 14px;
+  background: transparent;
+  border: none;
+  padding: 5px 10px;
+  margin-right: 20px;
+}
+
+.Window-Menu-Item:hover {
+  text-decoration: underline;
+}
+
+.Window-Content {
+  padding: 100px;
+}
+
+/* GLOBAL RESPONSIVE SETTINGS */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.App {
+  width: 100%;
+  padding: 20px 0;
+}
+
+/* TABLET */
+
+@media screen and (max-width: 768px) {
+  .Calculator-App {
+    width: 94%;
+  }
+
+  .WindowFrame-Header {
+    width: 100%;
+    padding: 12px 16px;
+  }
+
+  .Window-Menu {
+    width: 100%;
+    padding: 8px 15px;
+    margin-left: 0;
+    gap: 20px;
+  }
+
+  .Window-Menu-Item {
+    margin: 8px 0;
+  }
+
+  .Window-Content {
+    width: 100%;
+    padding: 45px 25px;
+  }
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 480px) {
+  .App {
+    padding: 10px 0;
+  }
+
+  .Calculator-App {
+    width: 96%;
+  }
+
+  .WindowFrame-Header {
+    min-height: 45px;
+    height: auto;
+    padding: 10px 12px;
+  }
+
+  .App-title {
+    font-size: 18px;
+  }
+
+  .Window-Menu {
+    gap: 18px;
+    padding: 5px 12px;
+  }
+
+  .Window-Menu-Item {
+    font-size: 13px;
+  }
+
+  .Window-Content {
+    padding: 30px 12px;
+  }
+
+  .dictionary-container {
+    width: 100%;
+    margin: 10px auto;
+  }
+
+  .search-prompt {
+    margin: 25px 0;
+    font-size: 15px;
+  }
+
+  .search-input {
+    width: 100%;
+    max-width: 275px;
+    margin: 0 auto;
+  }
+
+  .search-button {
+    width: 110px;
+  }
+}
