@@ -185,24 +185,4 @@ body {
   .Window-Content {
     padding: 30px 12px;
   }
-
-  .dictionary-container {
-    width: 100%;
-    margin: 10px auto;
-  }
-
-  .search-prompt {
-    margin: 25px 0;
-    font-size: 15px;
-  }
-
-  .search-input {
-    width: 100%;
-    max-width: 275px;
-    margin: 0 auto;
-  }
-
-  .search-button {
-    width: 110px;
-  }
 }
