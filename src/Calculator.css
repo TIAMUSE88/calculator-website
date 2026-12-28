@@ -5,6 +5,7 @@
   font-style: normal;
   font-display: swap;
 }
+
 @font-face {
   font-family: "Inter";
   src: url("./fonts/Inter.ttf");
@@ -20,14 +21,16 @@
   font-style: italic;
   font-display: swap;
 }
+
+/* CALCULATOR LAYOUT */
+
 .Calculator-Content {
-  width: 100%;
-  margin-inline: 0 auto;
+  width: fit-content;
+  margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(4, 5rem);
   grid-template-rows: minmax(7rem, auto) repeat(5, 5rem);
   font-family: "MS Calculator", sans-serif;
-  max-width: 800px;
   justify-content: center;
 }
 
@@ -37,7 +40,8 @@
 
 .Calculator-Content > button {
   cursor: pointer;
-  font-size: 2rem;
+  font-family: "MS Calculator", sans-serif;
+  font-size: 20px;
   outline: none;
 }
 
@@ -46,8 +50,10 @@
   background-color: rgb(107, 107, 107, 0.5);
 }
 
+/* CALCULATOR DISPLAY */
+
 .output {
-  grid-column: 1 /-1;
+  grid-column: 1 / -1;
   background-color: rgba(0, 0, 0, 0.781);
   display: flex;
   flex-direction: column;
@@ -57,6 +63,7 @@
   word-wrap: break-word;
   word-break: break-all;
 }
+
 .output .previous-operand {
   color: rgba(255, 255, 255, 0.767);
   font-size: 1.5em;
@@ -66,17 +73,70 @@
   color: white;
   font-size: 2.5em;
 }
-.Calculator-Content > button {
-  font-family: "MS Calculator", sans-serif;
-  font-size: 20px;
-}
+
+/* MATHEMATICAL TOOLS */
 
 .maths-tools {
   font-weight: bold;
   font-size: 16px;
 }
-@media screen and (min-width: 769px) {
-  .Calculator-Content {
-    max-width: 500px;
-  }
+
+/* CALCULATOR CONTAINER */
+
+.calculator-container {
+  justify-content: center;
+  margin: 20px auto 0;
+  text-align: center;
+  color: black;
+  font-family: "MS Dictionary", sans-serif;
+}
+
+/* HELP SECTION */
+
+.section-label {
+  color: rgb(157, 19, 138);
+  font-style: italic;
+}
+
+.help-section {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 25px;
+  text-align: center;
+  color: #000;
+  box-sizing: border-box;
+}
+
+.help-section h2 {
+  color: #000;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.help-section h3 {
+  font-size: 18px;
+  margin-top: 25px;
+  font-weight: bold;
+  border-bottom: 1px solid #808080;
+  padding-bottom: 8px;
+}
+
+.help-section h4 {
+  font-size: 15px;
+  margin-top: 18px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.help-section p,
+.help-section li {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.help-section ol,
+.help-section ul {
+  padding-left: 25px;
 }
