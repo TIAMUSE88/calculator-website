@@ -78,6 +78,13 @@ function reducer(state, { type, payload }) {
         currentOperand: evaluate(state),
       };
     case ACTIONS.BACK:
+      if (state.overwrite) {
+        return {
+          ...state,
+          overwrite: false,
+          currentOperand: null,
+        };
+      }
       if (state.currentOperand == null) {
         return state;
       }
@@ -122,6 +129,17 @@ function evaluate({ currentOperand, previousOperand, operation }) {
   return computation.toString();
 }
 
+const INTEGER_FORMATTER = new Intl.NumberFormat("en-us", {
+  maximumFractionDigits: 0,
+});
+
+function formatOperand(operand) {
+  if (operand == null) return;
+  const [integer, , decimal] = operand.split(".");
+  if (decimal == null) return INTEGER_FORMATTER.format(integer);
+  return `${INTEGER_FORMATTER.format(integer)}.${decimal}`;
+}
+
 function Calculator() {
   const [{ currentOperand, previousOperand, operation }, dispatch] = useReducer(
     reducer,
@@ -132,9 +150,9 @@ function Calculator() {
     <div className="Calculator-Content">
       <div className="output">
         <div className="previous-operand">
-          {previousOperand} {operation}
+          {formatOperand(previousOperand)} {operation}
         </div>
-        <div className="current-operand">{currentOperand} </div>
+        <div className="current-operand">{formatOperand(currentOperand)} </div>
       </div>
       <button className="Back" onClick={() => dispatch({ type: ACTIONS.BACK })}>
         Back
