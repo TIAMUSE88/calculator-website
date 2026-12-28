@@ -140,11 +140,95 @@ function formatOperand(operand) {
   return `${INTEGER_FORMATTER.format(integer)}.${decimal}`;
 }
 
-function Calculator() {
+function Calculator({ page, resetKey }) {
   const [{ currentOperand, previousOperand, operation }, dispatch] = useReducer(
     reducer,
     {},
   );
+
+  // HELP SCREEN
+  if (page === "help") {
+    return (
+      <div className="calculator-container help-container">
+        <div className="help-section">
+          <h2>Calculator Help</h2>
+
+          <p className="text-center">
+            Welcome to the Calculator! <br />
+            Perform basic mathematical calculations using the interactive
+            calculator interface.
+          </p>
+
+          <h3>How to use the calculator</h3>
+
+          <ol>
+            <li>Click the number buttons to enter a value.</li>
+            <li>Select an operation to perform a calculation.</li>
+            <li>Enter your second number.</li>
+            <li>Press the equals (=) button to display your result.</li>
+            <li>Use Clear to reset the calculator and start again.</li>
+          </ol>
+
+          <h3>Understanding the calculator</h3>
+
+          <h4 className="section-label">Number buttons</h4>
+          <p>
+            Use the number buttons (0–9) to enter the values you want to
+            calculate.
+          </p>
+
+          <h4 className="section-label">Decimal point</h4>
+          <p>
+            Use the decimal point (.) to enter numbers containing decimal
+            places.
+          </p>
+
+          <div className="speech">
+            <h4 className="section-label">Mathematical operations</h4>
+            <p>
+              Select an operation to determine how your numbers will be
+              calculated.
+            </p>
+
+            <ul>
+              <li>
+                <strong>Addition (+):</strong> Adds two numbers together.
+              </li>
+              <li>
+                <strong>Subtraction (-):</strong> Finds the difference between
+                two numbers.
+              </li>
+              <li>
+                <strong>Multiplication (×):</strong> Multiplies two numbers.
+              </li>
+              <li>
+                <strong>Division (÷):</strong> Divides one number by another.
+              </li>
+            </ul>
+          </div>
+
+          <h4 className="section-label">Equals (=)</h4>
+          <p>Evaluates the calculation and displays the final result.</p>
+
+          <h4 className="section-label">Back</h4>
+          <p>
+            Removes the last digit entered. If a calculation has just been
+            completed, it clears the displayed result.
+          </p>
+
+          <h4 className="section-label">Clear</h4>
+          <p>Resets the calculator so you can begin a new calculation.</p>
+
+          <h3>Calculation display</h3>
+          <p>
+            The previous operand displays the first number and selected
+            operation, while the current operand displays the number being
+            entered or the calculated result.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="Calculator-Content">
