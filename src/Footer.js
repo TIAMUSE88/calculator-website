@@ -21,7 +21,7 @@ function Footer() {
         Built with React, JavaScript, HTML, and CSS. <br />
         Hosted live on{" "}
         <a
-          href="https://pinkgrid-dictionarywebsite.netlify.app/"
+          href="https://pinkgrid-calculatorwebsite.netlify.app/"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -29,7 +29,7 @@ function Footer() {
         </a>{" "}
         • Open-sourced on{" "}
         <a
-          href="https://github.com/TIAMUSE88/dictionary-website"
+          href="https://github.com/TIAMUSE88/calculator-website"
           target="_blank"
           rel="noopener noreferrer"
         >
